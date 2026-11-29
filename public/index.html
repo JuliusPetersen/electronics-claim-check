@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Electronics price claim check</title>
+<meta name="description" content="Split an electronics supplier's price increase by what the module is made of and check each line against public price data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>How much of an electronics price increase do public prices support?</h1>
+    <p class="lede">A supplier asks for more money on a module and points to memory chips. Split the price by what the module is made of. Each line then moves with its own public price series, and the rest of the claim needs evidence.</p>
+  </div>
+</header>
+
+<main>
+<section class="tool wrap" aria-labelledby="tool-h">
+  <h2 id="tool-h" class="visually-hidden">Check a claim</h2>
+  <form id="claim" class="inputs" novalidate>
+    <fieldset>
+      <legend>The claim</legend>
+      <div class="grid2">
+        <label>Current unit price (€)<input name="price" inputmode="decimal" autocomplete="off"></label>
+        <label>Increase asked (%)<input name="claimPct" inputmode="decimal" autocomplete="off"></label>
+        <label>Price last agreed in<select name="base"></select></label>
+        <label>Units per year (optional)<input name="volume" inputmode="numeric" autocomplete="off"></label>
+      </div>
+      <label class="full">The supplier says the cause is<select name="cited">
+        <option value="memory">Memory chips</option>
+        <option value="logic">Processors and other ICs</option>
+        <option value="pcb">Printed circuit boards</option>
+        <option value="copper">Copper</option>
+        <option value="resin">Plastics and resin</option>
+        <option value="general">General cost increases</option>
+      </select></label>
+    </fieldset>
+    <fieldset>
+      <legend>What the price is made of (% of the unit price)</legend>
+      <p class="hint" id="example-note">Filled with example values to show how it works. Replace them with the supplier's cost breakdown or your should-cost model.</p>
+      <div id="shares" class="shares"></div>
+      <p class="sum" id="share-sum" aria-live="polite"></p>
+      <label class="full">Labour, overhead and margin change since then (%)<input name="otherChangePct" inputmode="decimal" autocomplete="off"></label>
+      <details class="series-pick">
+        <summary>Choose the price series per line</summary>
+        <div id="series-choice"></div>
+      </details>
+    </fieldset>
+  </form>
+
+  <div class="result" id="result" aria-live="polite">
+    <p class="verdict" id="verdict"></p>
+    <div class="bar-wrap">
+      <svg id="claimbar" role="img" aria-labelledby="claimbar-title" preserveAspectRatio="none"><title id="claimbar-title">Claim split by cost line</title></svg>
+      <ul class="legend" id="bar-legend"></ul>
+    </div>
+    <dl class="numbers" id="numbers"></dl>
+    <ul class="notes" id="notes"></ul>
+    <table class="lines" id="lines">
+      <caption>Each line: share times the move of its price series since the base month</caption>
+      <thead><tr><th scope="col">Cost line</th><th scope="col">Share</th><th scope="col">Series move</th><th scope="col">Points</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="clause">
+      <h3>Index clause to propose</h3>
+      <ol id="clause"></ol>
+      <button type="button" id="copy">Copy the result</button>
+      <span id="copied" role="status"></span>
+    </div>
+    <ul class="errors" id="errors" role="alert"></ul>
+  </div>
+</section>
+
+<section class="findings wrap" aria-labelledby="f-h">
+  <h2 id="f-h">What the data shows</h2>
+  <p class="as-of" id="as-of"></p>
+
+  <article class="finding">
+    <h3 id="f1-h"></h3>
+    <p id="f1-p"></p>
+    <figure>
+      <svg id="chart1" role="img" aria-labelledby="f1-h"></svg>
+      <ul class="legend" id="chart1-legend"></ul>
+      <figcaption>Index, June 2025 = 100, log scale. Memory: value per piece of EU imports of eight memory CN codes, chained and averaged over three months. Others: Eurostat producer prices, Germany. <button type="button" class="linkish" data-table="t1">Show as table</button></figcaption>
+      <div class="tablebox" id="t1" hidden></div>
+    </figure>
+  </article>
+
+  <article class="finding">
+    <h3 id="f2-h"></h3>
+    <p id="f2-p"></p>
+    <figure>
+      <svg id="chart2" role="img" aria-labelledby="f2-h"></svg>
+      <ul class="legend"><li><span class="key bar"></span>Latest 12-month move</li><li><span class="key tick"></span>Largest 12-month move, 2018 to June 2025</li></ul>
+      <figcaption>Every 12-month window since January 2018. <button type="button" class="linkish" data-table="t2">Show as table</button></figcaption>
+      <div class="tablebox" id="t2" hidden></div>
+    </figure>
+  </article>
+
+  <article class="finding">
+    <h3 id="f3-h"></h3>
+    <p id="f3-p"></p>
+    <table class="bt" id="t3">
+      <caption>Back-test, forecasts made each month from January 2021, 12 months ahead, only data known at the time</caption>
+      <thead><tr><th scope="col">Method</th><th scope="col">Average miss</th><th scope="col">Actual move inside its 80% band</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </article>
+</section>
+
+<section class="notes-sec wrap" aria-labelledby="m-h">
+  <h2 id="m-h">Method, limits and what exists already</h2>
+  <div class="cols">
+    <div>
+      <h3>How the numbers are made</h3>
+      <ul>
+        <li>Memory and bare boards: Eurostat Comext, monthly imports of all 27 EU countries by CN8 code, value divided by pieces (memory) or kilograms (boards). Each month's change is the value-weighted change of the codes traded in both months; single-month jumps above 60% are dropped as recording noise. The page uses a three-month average.</li>
+        <li>Other lines: Eurostat producer and import price indices for Germany (2021 = 100). Per-kg values of chips, diodes and capacitors mix very different parts, so those lines use the official index.</li>
+        <li>The forecast test: gradient boosting with quantile loss on lagged moves of each series and of memory, against no change and against half of the last 12-month move, with bands from each series' own history.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Not validated yet</h3>
+      <ul>
+        <li>A unit value is not a price. Memory value per piece also rises when buyers move to larger chips. Per kilogram, EU imports of large DRAM rose 110% where per piece they rose 239% (April to June 2025 against June to August 2026). The direction holds, the size is uncertain.</li>
+        <li>No buyer or supplier has used this on a real claim yet. The example shares are made up to show the mechanics.</li>
+        <li>German producer prices for loaded boards rose 57% since June 2025, against 10% for the EU. I have not found the cause.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What exists already</h3>
+      <ul>
+        <li><b>pricegap</b> (open source, Nov 2026) checks a requested increase against one Eurostat producer price index. No split by cost line, no memory data.</li>
+        <li><b>Inverto Price Development Challenger</b> and <b>Pactum</b> split costs and compare them with indices, inside consulting work or paid software, mostly outside electronics.</li>
+        <li>Roland Berger's article on the 2026 to 2028 electronics repricing cycle (30 Oct 2026) sets out the rule this page applies: a memory headline touches the memory share of a module, not the full invoice.</li>
+        <li>New here: memory-specific public data, the back-test of collars and forecasts, and a clause per cost line.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sources">Data: Eurostat Comext DS-045409 (updated 13 Nov 2026), Eurostat sts_inppd_m and sts_inpi_m (updated 25 Nov 2026), ECB exchange rates. Reuse under the Eurostat copyright notice. Market context: TrendForce press release of 30 Sep 2026 (4Q26 DRAM contract prices +10 to 15%). <a href="https://github.com/JuliusPetersen/electronics-claim-check">Code, data and tests on GitHub</a>.</p>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p>Built by <a href="https://www.linkedin.com/in/julius-petersen-is">Julius Petersen</a>, MSc student at Nova SBE, Lisbon, with Claude Code. Independent work, not affiliated with or endorsed by Roland Berger or any company named here. Not procurement or legal advice.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

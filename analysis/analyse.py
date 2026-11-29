@@ -40,7 +40,7 @@ H = 12  # months ahead
 
 def load():
     s = pd.read_csv(OUT / "series.csv")
-    s["month"] = pd.to_datetime(s.month)
+    s["month"] = pd.to_datetime(s.month, format="%Y-%m")
     wide = s.pivot_table(index="month", columns="series", values="value")
     return s, wide.sort_index()
 
@@ -145,7 +145,7 @@ def forecast_backtest(wide, cols, start="2021-01-01"):
                   for q in (0.1, 0.5, 0.9)}
         hist = train.groupby("series").target
         for _, row in test.iterrows():
-            x = row[feat].fillna(0).to_frame().T.astype(float)
+            x = row[feat].astype(float).fillna(0).to_frame().T
             h = hist.get_group(row.series)
             recs.append({"month": t, "series": row.series, "actual": row.target,
                          "gbm_p50": models[0.5].predict(x)[0], "gbm_p10": models[0.1].predict(x)[0],

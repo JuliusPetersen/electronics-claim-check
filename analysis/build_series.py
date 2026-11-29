@@ -8,6 +8,7 @@ Method
   the log change in unit value of the products in that category that were traded
   in both months. Product changes beyond +-60% in one month are dropped as
   recording noise (logged in the quality report).
+- Months where a category's traded value is unusually low are kept and flagged.
 - Two versions: Germany's imports, and the EU (all 27 reporters summed).
 - Official Eurostat indices (producer prices DE, import prices DE) are kept as
   they are, rebased to 2021 = 100.
@@ -32,7 +33,8 @@ sys.path.insert(0, str(ROOT / "analysis"))
 from fetch_data import PRODUCTS  # noqa: E402
 
 MAX_STEP = np.log(1.6)  # one-month unit value moves beyond +-60% are treated as noise
-LAST_MONTH_MIN_COVERAGE = 0.6  # a month needs 60% of the category's usual value to count
+LOW_COVERAGE = 0.6  # months below 60% of a category's usual traded value are flagged, not dropped:
+# dropping a month would silently set its price change to zero in the chain
 
 
 def load_comext():
@@ -93,7 +95,6 @@ def chain(d):
             out.append({"category": cat, "month": m, "dlog": np.average(gm.dlog, weights=gm.w),
                         "coverage": cover, "n_products": len(gm)})
     s = pd.DataFrame(out).sort_values(["category", "month"])
-    s = s[s.coverage >= LAST_MONTH_MIN_COVERAGE]
     s["level"] = s.groupby("category").dlog.cumsum()
     return s, dropped
 
@@ -125,6 +126,8 @@ def main():
         quality[f"{scope}_quantity_base"] = base
         quality[f"{scope}_dropped_steps"] = int(len(dropped))
         quality[f"{scope}_kept_steps"] = int(len(d))
+        quality[f"{scope}_low_coverage_months"] = {c: [m.strftime("%Y-%m") for m in g.month]
+                                                   for c, g in s[s.coverage < LOW_COVERAGE].groupby("category")}
         s["series"] = f"uv_{scope}:" + s.category
         s["value"] = np.exp(s.level)
         frames.append(s[["series", "month", "value", "coverage", "n_products"]])
