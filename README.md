@@ -27,7 +27,7 @@ Live page: https://electronics-claim-check.bot-pulse.workers.dev (not published 
 ## Data and method
 - Eurostat Comext DS-045409: monthly imports of all 27 EU countries for 23 CN8 codes, 2017 to September 2026, about 440,000 data points. Unit value per piece for memory, per kilogram for bare boards, copper cathodes and polyamides. Category changes are value-weighted chains over the codes traded in both months. Single-month jumps above 60% are dropped as recording noise, and the page uses a three-month average.
 - Eurostat producer prices (sts_inppd_m) and import prices (sts_inpi_m) for Germany, 2021 = 100.
-- The transformation is plain SQL in DuckDB (`analysis/build_series.py`) and runs unchanged on Databricks SQL.
+- The transformation is plain SQL in DuckDB (`analysis/build_series.py`), kept to standard SQL so it can move to Databricks SQL. I have not run it there yet.
 - Back-test: forecasts made every month from January 2021, 12 months ahead, trained only on data known at the time.
 
 ## Run it
