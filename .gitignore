@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env*
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+data/raw/comext.json
+.cache_fetch.log

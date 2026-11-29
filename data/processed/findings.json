@@ -1,0 +1,1255 @@
+{
+  "last_uv_month": "2026-08",
+  "moves": {
+    "import_DE_PRC_IMP:CPA_C2016": {
+      "last_month": "2026-08",
+      "last": 107.7,
+      "since_2025-01": 12.8,
+      "since_2025-06": 15.8,
+      "since_2026-01": 22.2
+    },
+    "import_DE_PRC_IMP:CPA_C2444": {
+      "last_month": "2026-08",
+      "last": 155.8,
+      "since_2025-01": 33.6,
+      "since_2025-06": 34.9,
+      "since_2026-01": 12.0
+    },
+    "import_DE_PRC_IMP:CPA_C26": {
+      "last_month": "2026-08",
+      "last": 109.9,
+      "since_2025-01": 7.2,
+      "since_2025-06": 10.2,
+      "since_2026-01": 7.6
+    },
+    "import_DE_PRC_IMP:CPA_C261": {
+      "last_month": "2026-08",
+      "last": 107.9,
+      "since_2025-01": 11.8,
+      "since_2025-06": 15.6,
+      "since_2026-01": 9.2
+    },
+    "import_DE_PRC_IMP:CPA_C2611": {
+      "last_month": "2026-08",
+      "last": 107.6,
+      "since_2025-01": 11.9,
+      "since_2025-06": 15.6,
+      "since_2026-01": 9.3
+    },
+    "import_DE_PRC_IMP:CPA_C2612": {
+      "last_month": "2026-08",
+      "last": 123.3,
+      "since_2025-01": 16.0,
+      "since_2025-06": 21.6,
+      "since_2026-01": 7.8
+    },
+    "import_DE_PRC_IMP:CPA_C2732": {
+      "last_month": "2026-08",
+      "last": 133.9,
+      "since_2025-01": 13.1,
+      "since_2025-06": 14.7,
+      "since_2026-01": 8.4
+    },
+    "import_DE_PRC_IMP:CPA_C2733": {
+      "last_month": "2026-08",
+      "last": 114.9,
+      "since_2025-01": 0.6,
+      "since_2025-06": 3.0,
+      "since_2026-01": 3.2
+    },
+    "import_DE_PRC_IMP_EU:CPA_C2016": {
+      "last_month": "2026-08",
+      "last": 106.0,
+      "since_2025-01": 16.6,
+      "since_2025-06": 19.5,
+      "since_2026-01": 26.6
+    },
+    "import_DE_PRC_IMP_EU:CPA_C2444": {
+      "last_month": "2026-08",
+      "last": 159.6,
+      "since_2025-01": 33.2,
+      "since_2025-06": 33.3,
+      "since_2026-01": 14.2
+    },
+    "import_DE_PRC_IMP_EU:CPA_C26": {
+      "last_month": "2026-08",
+      "last": 116.4,
+      "since_2025-01": 10.0,
+      "since_2025-06": 11.0,
+      "since_2026-01": 7.7
+    },
+    "import_DE_PRC_IMP_EU:CPA_C2732": {
+      "last_month": "2026-08",
+      "last": 129.8,
+      "since_2025-01": 12.3,
+      "since_2025-06": 12.8,
+      "since_2026-01": 6.7
+    },
+    "import_DE_PRC_IMP_EU:CPA_C2733": {
+      "last_month": "2026-08",
+      "last": 113.7,
+      "since_2025-01": 1.7,
+      "since_2025-06": 1.2,
+      "since_2026-01": 0.8
+    },
+    "import_DE_PRC_IMP_NEU:CPA_C2016": {
+      "last_month": "2026-08",
+      "last": 111.2,
+      "since_2025-01": 5.9,
+      "since_2025-06": 9.3,
+      "since_2026-01": 14.5
+    },
+    "import_DE_PRC_IMP_NEU:CPA_C2444": {
+      "last_month": "2026-08",
+      "last": 152.7,
+      "since_2025-01": 33.9,
+      "since_2025-06": 36.1,
+      "since_2026-01": 10.3
+    },
+    "import_DE_PRC_IMP_NEU:CPA_C26": {
+      "last_month": "2026-08",
+      "last": 109.1,
+      "since_2025-01": 6.9,
+      "since_2025-06": 10.1,
+      "since_2026-01": 7.6
+    },
+    "import_DE_PRC_IMP_NEU:CPA_C2732": {
+      "last_month": "2026-08",
+      "last": 137.4,
+      "since_2025-01": 13.6,
+      "since_2025-06": 16.2,
+      "since_2026-01": 9.8
+    },
+    "import_DE_PRC_IMP_NEU:CPA_C2733": {
+      "last_month": "2026-08",
+      "last": 115.3,
+      "since_2025-01": 0.3,
+      "since_2025-06": 3.6,
+      "since_2026-01": 4.1
+    },
+    "producer_DE:C2016": {
+      "last_month": "2026-08",
+      "last": 122.6,
+      "since_2025-01": 10.7,
+      "since_2025-06": 11.7,
+      "since_2026-01": 14.9
+    },
+    "producer_DE:C2444": {
+      "last_month": "2026-08",
+      "last": 152.2,
+      "since_2025-01": 30.9,
+      "since_2025-06": 32.9,
+      "since_2026-01": 9.3
+    },
+    "producer_DE:C26": {
+      "last_month": "2026-08",
+      "last": 118.0,
+      "since_2025-01": 6.0,
+      "since_2025-06": 6.0,
+      "since_2026-01": 3.1
+    },
+    "producer_DE:C261": {
+      "last_month": "2026-08",
+      "last": 116.3,
+      "since_2025-01": 13.4,
+      "since_2025-06": 15.7,
+      "since_2026-01": 7.5
+    },
+    "producer_DE:C2611": {
+      "last_month": "2026-08",
+      "last": 113.2,
+      "since_2025-01": 9.4,
+      "since_2025-06": 11.6,
+      "since_2026-01": 5.7
+    },
+    "producer_DE:C2612": {
+      "last_month": "2026-08",
+      "last": 144.5,
+      "since_2025-01": 53.4,
+      "since_2025-06": 56.7,
+      "since_2026-01": 22.3
+    },
+    "producer_DE:C2732": {
+      "last_month": "2026-08",
+      "last": 139.3,
+      "since_2025-01": 7.0,
+      "since_2025-06": 8.2,
+      "since_2026-01": 5.5
+    },
+    "producer_DE:C2733": {
+      "last_month": "2026-08",
+      "last": 128.1,
+      "since_2025-01": 3.7,
+      "since_2025-06": 3.1,
+      "since_2026-01": 1.3
+    },
+    "uv_DE:connectors": {
+      "last_month": "2026-08",
+      "last": 148.8,
+      "since_2025-01": 21.9,
+      "since_2025-06": 10.3,
+      "since_2026-01": 13.8
+    },
+    "uv_DE:copper": {
+      "last_month": "2026-08",
+      "last": 149.0,
+      "since_2025-01": 29.6,
+      "since_2025-06": 44.0,
+      "since_2026-01": 17.7
+    },
+    "uv_DE:discretes": {
+      "last_month": "2026-08",
+      "last": 159.3,
+      "since_2025-01": 6.1,
+      "since_2025-06": 22.3,
+      "since_2026-01": 3.5
+    },
+    "uv_DE:logic": {
+      "last_month": "2026-08",
+      "last": 128.3,
+      "since_2025-01": -20.3,
+      "since_2025-06": -29.9,
+      "since_2026-01": -28.3
+    },
+    "uv_DE:memory": {
+      "last_month": "2026-08",
+      "last": 636.4,
+      "since_2025-01": 205.1,
+      "since_2025-06": 227.2,
+      "since_2026-01": 86.1
+    },
+    "uv_DE:passives": {
+      "last_month": "2026-08",
+      "last": 100.3,
+      "since_2025-01": -20.6,
+      "since_2025-06": -10.1,
+      "since_2026-01": -8.2
+    },
+    "uv_DE:pcb": {
+      "last_month": "2026-08",
+      "last": 116.3,
+      "since_2025-01": 4.7,
+      "since_2025-06": 7.9,
+      "since_2026-01": 9.9
+    },
+    "uv_DE:resin": {
+      "last_month": "2026-08",
+      "last": 103.2,
+      "since_2025-01": 10.0,
+      "since_2025-06": 8.5,
+      "since_2026-01": 19.6
+    },
+    "uv_EU:connectors": {
+      "last_month": "2026-08",
+      "last": 154.8,
+      "since_2025-01": 42.4,
+      "since_2025-06": 19.4,
+      "since_2026-01": 17.1
+    },
+    "uv_EU:copper": {
+      "last_month": "2026-08",
+      "last": 151.5,
+      "since_2025-01": 34.7,
+      "since_2025-06": 41.9,
+      "since_2026-01": 17.8
+    },
+    "uv_EU:discretes": {
+      "last_month": "2026-08",
+      "last": 134.8,
+      "since_2025-01": 86.9,
+      "since_2025-06": 65.4,
+      "since_2026-01": -5.2
+    },
+    "uv_EU:logic": {
+      "last_month": "2026-08",
+      "last": 153.2,
+      "since_2025-01": 23.0,
+      "since_2025-06": 3.1,
+      "since_2026-01": -4.2
+    },
+    "uv_EU:memory": {
+      "last_month": "2026-08",
+      "last": 192.7,
+      "since_2025-06": 119.3,
+      "since_2026-01": 44.9
+    },
+    "uv_EU:passives": {
+      "last_month": "2026-08",
+      "last": 396.3,
+      "since_2025-06": 23.3
+    },
+    "uv_EU:pcb": {
+      "last_month": "2026-08",
+      "last": 194.4,
+      "since_2025-01": 16.4,
+      "since_2025-06": 17.0,
+      "since_2026-01": 28.7
+    },
+    "uv_EU:resin": {
+      "last_month": "2026-08",
+      "last": 101.3,
+      "since_2025-01": 0.9,
+      "since_2025-06": 2.8,
+      "since_2026-01": 17.7
+    },
+    "usd": {
+      "last_month": "2026-08",
+      "last": 1.2,
+      "since_2025-01": 12.0,
+      "since_2025-06": 0.7,
+      "since_2026-01": -1.2
+    }
+  },
+  "basis_risk_DE": {
+    "base": "2025-06",
+    "last": "2026-08",
+    "memory_move_pct": 227.2,
+    "broad_move_pct": 11.6,
+    "gap_points_by_memory_share": {
+      "5%": 10.8,
+      "10%": 21.6,
+      "15%": 32.3,
+      "20%": 43.1,
+      "30%": 64.7,
+      "40%": 86.2
+    }
+  },
+  "rolling_gap_DE": {
+    "share": 0.2,
+    "windows": 76,
+    "mean_abs_points": 5.8,
+    "max_under": 33.7,
+    "max_under_end": "2026-08",
+    "max_over": -4.1,
+    "max_over_end": "2018-12",
+    "series": [
+      {
+        "month": "2018-04",
+        "gap": -0.52
+      },
+      {
+        "month": "2018-05",
+        "gap": -1.1
+      },
+      {
+        "month": "2018-06",
+        "gap": -2.89
+      },
+      {
+        "month": "2018-07",
+        "gap": -3.25
+      },
+      {
+        "month": "2018-08",
+        "gap": -3.55
+      },
+      {
+        "month": "2018-09",
+        "gap": -3.42
+      },
+      {
+        "month": "2018-10",
+        "gap": -3.57
+      },
+      {
+        "month": "2018-11",
+        "gap": -3.79
+      },
+      {
+        "month": "2018-12",
+        "gap": -4.12
+      },
+      {
+        "month": "2019-01",
+        "gap": -3.52
+      },
+      {
+        "month": "2019-02",
+        "gap": -1.57
+      },
+      {
+        "month": "2019-03",
+        "gap": -0.82
+      },
+      {
+        "month": "2019-04",
+        "gap": 1.2
+      },
+      {
+        "month": "2019-05",
+        "gap": 1.02
+      },
+      {
+        "month": "2019-06",
+        "gap": 3.54
+      },
+      {
+        "month": "2019-07",
+        "gap": 3.11
+      },
+      {
+        "month": "2019-08",
+        "gap": 3.28
+      },
+      {
+        "month": "2019-09",
+        "gap": 1.91
+      },
+      {
+        "month": "2019-10",
+        "gap": 1.68
+      },
+      {
+        "month": "2019-11",
+        "gap": 0.54
+      },
+      {
+        "month": "2019-12",
+        "gap": -0.34
+      },
+      {
+        "month": "2020-01",
+        "gap": -1.01
+      },
+      {
+        "month": "2020-02",
+        "gap": -2.4
+      },
+      {
+        "month": "2020-03",
+        "gap": -2.46
+      },
+      {
+        "month": "2020-04",
+        "gap": -3.57
+      },
+      {
+        "month": "2020-05",
+        "gap": -2.77
+      },
+      {
+        "month": "2020-06",
+        "gap": -2.9
+      },
+      {
+        "month": "2022-08",
+        "gap": 8.77
+      },
+      {
+        "month": "2022-09",
+        "gap": 9.21
+      },
+      {
+        "month": "2022-10",
+        "gap": 9.08
+      },
+      {
+        "month": "2022-11",
+        "gap": 9.97
+      },
+      {
+        "month": "2022-12",
+        "gap": 10.49
+      },
+      {
+        "month": "2023-01",
+        "gap": 9.28
+      },
+      {
+        "month": "2023-02",
+        "gap": 5.98
+      },
+      {
+        "month": "2023-03",
+        "gap": 4.39
+      },
+      {
+        "month": "2023-04",
+        "gap": 3.68
+      },
+      {
+        "month": "2023-05",
+        "gap": 4.78
+      },
+      {
+        "month": "2023-06",
+        "gap": 4.31
+      },
+      {
+        "month": "2023-07",
+        "gap": 2.94
+      },
+      {
+        "month": "2023-08",
+        "gap": 1.41
+      },
+      {
+        "month": "2023-09",
+        "gap": 0.82
+      },
+      {
+        "month": "2023-10",
+        "gap": 1.3
+      },
+      {
+        "month": "2023-11",
+        "gap": 1.92
+      },
+      {
+        "month": "2023-12",
+        "gap": 0.35
+      },
+      {
+        "month": "2024-01",
+        "gap": 0.74
+      },
+      {
+        "month": "2024-02",
+        "gap": 1.47
+      },
+      {
+        "month": "2024-03",
+        "gap": 3.16
+      },
+      {
+        "month": "2024-04",
+        "gap": 4.31
+      },
+      {
+        "month": "2024-05",
+        "gap": 4.84
+      },
+      {
+        "month": "2024-06",
+        "gap": 5.99
+      },
+      {
+        "month": "2024-07",
+        "gap": 5.7
+      },
+      {
+        "month": "2024-08",
+        "gap": 5.43
+      },
+      {
+        "month": "2024-09",
+        "gap": 4.11
+      },
+      {
+        "month": "2024-10",
+        "gap": 3.62
+      },
+      {
+        "month": "2024-11",
+        "gap": 2.5
+      },
+      {
+        "month": "2024-12",
+        "gap": 4.99
+      },
+      {
+        "month": "2025-01",
+        "gap": 5.72
+      },
+      {
+        "month": "2025-02",
+        "gap": 6.59
+      },
+      {
+        "month": "2025-03",
+        "gap": 4.43
+      },
+      {
+        "month": "2025-04",
+        "gap": 3.28
+      },
+      {
+        "month": "2025-05",
+        "gap": 2.15
+      },
+      {
+        "month": "2025-06",
+        "gap": 0.94
+      },
+      {
+        "month": "2025-07",
+        "gap": 2.12
+      },
+      {
+        "month": "2025-08",
+        "gap": 4.2
+      },
+      {
+        "month": "2025-09",
+        "gap": 6.74
+      },
+      {
+        "month": "2025-10",
+        "gap": 7.07
+      },
+      {
+        "month": "2025-11",
+        "gap": 8.13
+      },
+      {
+        "month": "2025-12",
+        "gap": 8.34
+      },
+      {
+        "month": "2026-01",
+        "gap": 12.11
+      },
+      {
+        "month": "2026-02",
+        "gap": 14.32
+      },
+      {
+        "month": "2026-03",
+        "gap": 18.57
+      },
+      {
+        "month": "2026-04",
+        "gap": 20.43
+      },
+      {
+        "month": "2026-05",
+        "gap": 23.44
+      },
+      {
+        "month": "2026-06",
+        "gap": 28.97
+      },
+      {
+        "month": "2026-07",
+        "gap": 29.98
+      },
+      {
+        "month": "2026-08",
+        "gap": 33.72
+      }
+    ]
+  },
+  "basis_risk_EU": {
+    "base": "2025-06",
+    "last": "2026-08",
+    "memory_move_pct": 119.3,
+    "broad_move_pct": 11.6,
+    "gap_points_by_memory_share": {
+      "5%": 5.4,
+      "10%": 10.8,
+      "15%": 16.1,
+      "20%": 21.5,
+      "30%": 32.3,
+      "40%": 43.1
+    }
+  },
+  "rolling_gap_EU": {
+    "share": 0.2,
+    "windows": 88,
+    "mean_abs_points": 3.2,
+    "max_under": 26.7,
+    "max_under_end": "2026-09",
+    "max_over": -4.1,
+    "max_over_end": "2019-05",
+    "series": [
+      {
+        "month": "2018-04",
+        "gap": 4.66
+      },
+      {
+        "month": "2018-05",
+        "gap": 4.49
+      },
+      {
+        "month": "2018-06",
+        "gap": 2.51
+      },
+      {
+        "month": "2018-07",
+        "gap": 0.47
+      },
+      {
+        "month": "2018-08",
+        "gap": 0.11
+      },
+      {
+        "month": "2018-09",
+        "gap": 0.03
+      },
+      {
+        "month": "2018-10",
+        "gap": 0.71
+      },
+      {
+        "month": "2018-11",
+        "gap": -0.21
+      },
+      {
+        "month": "2018-12",
+        "gap": -1.46
+      },
+      {
+        "month": "2019-01",
+        "gap": -1.51
+      },
+      {
+        "month": "2019-02",
+        "gap": -0.87
+      },
+      {
+        "month": "2019-03",
+        "gap": -1.42
+      },
+      {
+        "month": "2019-04",
+        "gap": -3.0
+      },
+      {
+        "month": "2019-05",
+        "gap": -4.05
+      },
+      {
+        "month": "2019-06",
+        "gap": -2.57
+      },
+      {
+        "month": "2019-07",
+        "gap": -0.65
+      },
+      {
+        "month": "2019-08",
+        "gap": 0.99
+      },
+      {
+        "month": "2019-09",
+        "gap": 1.71
+      },
+      {
+        "month": "2019-10",
+        "gap": 0.91
+      },
+      {
+        "month": "2019-11",
+        "gap": 1.47
+      },
+      {
+        "month": "2019-12",
+        "gap": 2.28
+      },
+      {
+        "month": "2020-01",
+        "gap": 3.97
+      },
+      {
+        "month": "2020-02",
+        "gap": 4.27
+      },
+      {
+        "month": "2020-03",
+        "gap": 5.35
+      },
+      {
+        "month": "2020-04",
+        "gap": 7.62
+      },
+      {
+        "month": "2020-05",
+        "gap": 7.76
+      },
+      {
+        "month": "2020-06",
+        "gap": 6.79
+      },
+      {
+        "month": "2020-07",
+        "gap": 4.05
+      },
+      {
+        "month": "2020-08",
+        "gap": 3.14
+      },
+      {
+        "month": "2020-09",
+        "gap": 2.37
+      },
+      {
+        "month": "2020-10",
+        "gap": 3.3
+      },
+      {
+        "month": "2020-11",
+        "gap": 3.26
+      },
+      {
+        "month": "2020-12",
+        "gap": 2.89
+      },
+      {
+        "month": "2021-01",
+        "gap": 1.94
+      },
+      {
+        "month": "2021-02",
+        "gap": 1.56
+      },
+      {
+        "month": "2021-03",
+        "gap": 1.91
+      },
+      {
+        "month": "2021-04",
+        "gap": 2.03
+      },
+      {
+        "month": "2021-05",
+        "gap": 3.03
+      },
+      {
+        "month": "2021-06",
+        "gap": 3.04
+      },
+      {
+        "month": "2021-07",
+        "gap": 4.08
+      },
+      {
+        "month": "2021-08",
+        "gap": 3.43
+      },
+      {
+        "month": "2021-09",
+        "gap": 4.37
+      },
+      {
+        "month": "2021-10",
+        "gap": 3.03
+      },
+      {
+        "month": "2021-11",
+        "gap": 2.54
+      },
+      {
+        "month": "2021-12",
+        "gap": 1.1
+      },
+      {
+        "month": "2022-01",
+        "gap": 1.2
+      },
+      {
+        "month": "2022-02",
+        "gap": 0.82
+      },
+      {
+        "month": "2022-03",
+        "gap": 1.11
+      },
+      {
+        "month": "2022-04",
+        "gap": 0.52
+      },
+      {
+        "month": "2022-05",
+        "gap": -0.03
+      },
+      {
+        "month": "2022-06",
+        "gap": -0.53
+      },
+      {
+        "month": "2022-07",
+        "gap": -0.38
+      },
+      {
+        "month": "2022-08",
+        "gap": 0.09
+      },
+      {
+        "month": "2022-09",
+        "gap": 0.45
+      },
+      {
+        "month": "2022-10",
+        "gap": -0.02
+      },
+      {
+        "month": "2022-11",
+        "gap": 1.21
+      },
+      {
+        "month": "2022-12",
+        "gap": 2.09
+      },
+      {
+        "month": "2023-01",
+        "gap": 2.34
+      },
+      {
+        "month": "2023-02",
+        "gap": 2.06
+      },
+      {
+        "month": "2023-06",
+        "gap": 2.34
+      },
+      {
+        "month": "2023-07",
+        "gap": 1.69
+      },
+      {
+        "month": "2023-08",
+        "gap": 1.18
+      },
+      {
+        "month": "2023-09",
+        "gap": 1.02
+      },
+      {
+        "month": "2023-10",
+        "gap": 1.28
+      },
+      {
+        "month": "2023-11",
+        "gap": -0.35
+      },
+      {
+        "month": "2023-12",
+        "gap": -2.8
+      },
+      {
+        "month": "2024-01",
+        "gap": -3.05
+      },
+      {
+        "month": "2024-02",
+        "gap": -3.29
+      },
+      {
+        "month": "2024-06",
+        "gap": -3.96
+      },
+      {
+        "month": "2024-07",
+        "gap": -3.35
+      },
+      {
+        "month": "2024-08",
+        "gap": -2.25
+      },
+      {
+        "month": "2024-09",
+        "gap": -1.51
+      },
+      {
+        "month": "2024-10",
+        "gap": -0.44
+      },
+      {
+        "month": "2024-11",
+        "gap": -0.71
+      },
+      {
+        "month": "2025-04",
+        "gap": 2.94
+      },
+      {
+        "month": "2025-05",
+        "gap": 2.04
+      },
+      {
+        "month": "2025-06",
+        "gap": -0.05
+      },
+      {
+        "month": "2025-07",
+        "gap": -0.1
+      },
+      {
+        "month": "2025-08",
+        "gap": -1.33
+      },
+      {
+        "month": "2025-09",
+        "gap": -2.23
+      },
+      {
+        "month": "2025-10",
+        "gap": -2.77
+      },
+      {
+        "month": "2025-11",
+        "gap": -1.35
+      },
+      {
+        "month": "2026-04",
+        "gap": 9.54
+      },
+      {
+        "month": "2026-05",
+        "gap": 12.55
+      },
+      {
+        "month": "2026-06",
+        "gap": 16.55
+      },
+      {
+        "month": "2026-07",
+        "gap": 16.71
+      },
+      {
+        "month": "2026-08",
+        "gap": 20.33
+      },
+      {
+        "month": "2026-09",
+        "gap": 26.69
+      }
+    ]
+  },
+  "collars": {
+    "uv_EU:memory": {
+      "windows": 95,
+      "p10": -12.4,
+      "p90": 28.8,
+      "breach_share": {
+        "+-5%": 0.8,
+        "+-10%": 0.537,
+        "+-15%": 0.347,
+        "+-20%": 0.2,
+        "+-30%": 0.095
+      },
+      "last_12m": 145.5,
+      "last_end": "2026-09",
+      "max_before_2025_07": 34.1
+    },
+    "producer_DE:C2611": {
+      "windows": 106,
+      "p10": -8.0,
+      "p90": 8.9,
+      "breach_share": {
+        "+-5%": 0.387,
+        "+-10%": 0.066,
+        "+-15%": 0.0,
+        "+-20%": 0.0,
+        "+-30%": 0.0
+      },
+      "last_12m": 13.4,
+      "last_end": "2026-10",
+      "max_before_2025_07": 11.8
+    },
+    "uv_EU:pcb": {
+      "windows": 86,
+      "p10": -4.0,
+      "p90": 24.9,
+      "breach_share": {
+        "+-5%": 0.628,
+        "+-10%": 0.384,
+        "+-15%": 0.267,
+        "+-20%": 0.186,
+        "+-30%": 0.093
+      },
+      "last_12m": 25.7,
+      "last_end": "2026-09",
+      "max_before_2025_07": 52.5
+    },
+    "producer_DE:C2733": {
+      "windows": 106,
+      "p10": 1.4,
+      "p90": 9.9,
+      "breach_share": {
+        "+-5%": 0.245,
+        "+-10%": 0.094,
+        "+-15%": 0.0,
+        "+-20%": 0.0,
+        "+-30%": 0.0
+      },
+      "last_12m": 2.5,
+      "last_end": "2026-10",
+      "max_before_2025_07": 12.3
+    },
+    "producer_DE:C2444": {
+      "windows": 106,
+      "p10": -4.8,
+      "p90": 29.9,
+      "breach_share": {
+        "+-5%": 0.566,
+        "+-10%": 0.34,
+        "+-15%": 0.236,
+        "+-20%": 0.208,
+        "+-30%": 0.104
+      },
+      "last_12m": 29.4,
+      "last_end": "2026-10",
+      "max_before_2025_07": 49.1
+    },
+    "producer_DE:C2016": {
+      "windows": 106,
+      "p10": -6.9,
+      "p90": 22.5,
+      "breach_share": {
+        "+-5%": 0.453,
+        "+-10%": 0.292,
+        "+-15%": 0.179,
+        "+-20%": 0.151,
+        "+-30%": 0.019
+      },
+      "last_12m": 12.8,
+      "last_end": "2026-10",
+      "max_before_2025_07": 30.9
+    },
+    "uv_DE:memory": {
+      "windows": 88,
+      "p10": -18.8,
+      "p90": 57.0,
+      "breach_share": {
+        "+-5%": 0.864,
+        "+-10%": 0.716,
+        "+-15%": 0.625,
+        "+-20%": 0.5,
+        "+-30%": 0.295
+      },
+      "last_12m": 180.0,
+      "last_end": "2026-08",
+      "max_before_2025_07": 58.5
+    },
+    "producer_DE:C2612": {
+      "windows": 106,
+      "p10": -11.7,
+      "p90": 25.2,
+      "breach_share": {
+        "+-5%": 0.585,
+        "+-10%": 0.387,
+        "+-15%": 0.198,
+        "+-20%": 0.142,
+        "+-30%": 0.085
+      },
+      "last_12m": 53.1,
+      "last_end": "2026-10",
+      "max_before_2025_07": 25.6
+    }
+  },
+  "forecast_backtest": {
+    "producer_DE:C2016": {
+      "n": 58,
+      "gbm_mae_pct": 11.0,
+      "gbm_coverage_80": 0.517,
+      "gbm_band_width_pct": 18.8,
+      "momentum_mae_pct": 9.5,
+      "momentum_coverage_80": 0.638,
+      "momentum_band_width_pct": 27.1,
+      "naive_mae_pct": 9.0,
+      "naive_coverage_80": 0.621,
+      "naive_band_width_pct": 27.1
+    },
+    "producer_DE:C2444": {
+      "n": 58,
+      "gbm_mae_pct": 10.6,
+      "gbm_coverage_80": 0.569,
+      "gbm_band_width_pct": 20.3,
+      "momentum_mae_pct": 10.2,
+      "momentum_coverage_80": 0.655,
+      "momentum_band_width_pct": 34.9,
+      "naive_mae_pct": 9.1,
+      "naive_coverage_80": 0.862,
+      "naive_band_width_pct": 34.9
+    },
+    "producer_DE:C2611": {
+      "n": 58,
+      "gbm_mae_pct": 6.2,
+      "gbm_coverage_80": 0.776,
+      "gbm_band_width_pct": 16.7,
+      "momentum_mae_pct": 5.7,
+      "momentum_coverage_80": 0.672,
+      "momentum_band_width_pct": 14.5,
+      "naive_mae_pct": 4.6,
+      "naive_coverage_80": 0.655,
+      "naive_band_width_pct": 14.5
+    },
+    "producer_DE:C2733": {
+      "n": 58,
+      "gbm_mae_pct": 4.4,
+      "gbm_coverage_80": 0.672,
+      "gbm_band_width_pct": 11.7,
+      "momentum_mae_pct": 3.4,
+      "momentum_coverage_80": 0.31,
+      "momentum_band_width_pct": 6.4,
+      "naive_mae_pct": 4.9,
+      "naive_coverage_80": 0.638,
+      "naive_band_width_pct": 6.4
+    },
+    "uv_EU:memory": {
+      "n": 41,
+      "gbm_mae_pct": 22.2,
+      "gbm_coverage_80": 0.22,
+      "gbm_band_width_pct": 20.3,
+      "momentum_mae_pct": 17.7,
+      "momentum_coverage_80": 0.61,
+      "momentum_band_width_pct": 29.4,
+      "naive_mae_pct": 18.8,
+      "naive_coverage_80": 0.61,
+      "naive_band_width_pct": 29.4
+    },
+    "uv_EU:pcb": {
+      "n": 23,
+      "gbm_mae_pct": 12.6,
+      "gbm_coverage_80": 0.217,
+      "gbm_band_width_pct": 14.4,
+      "momentum_mae_pct": 10.5,
+      "momentum_coverage_80": 0.348,
+      "momentum_band_width_pct": 16.7,
+      "naive_mae_pct": 13.1,
+      "naive_coverage_80": 0.435,
+      "naive_band_width_pct": 16.7
+    },
+    "all": {
+      "n": 296,
+      "gbm_mae_pct": 10.4,
+      "gbm_coverage_80": 0.544,
+      "gbm_band_width_pct": 17.2,
+      "momentum_mae_pct": 8.9,
+      "momentum_coverage_80": 0.557,
+      "momentum_band_width_pct": 21.6,
+      "naive_mae_pct": 9.0,
+      "naive_coverage_80": 0.662,
+      "naive_band_width_pct": 21.6
+    }
+  },
+  "forecast_next12": {
+    "uv_EU:memory": {
+      "from": "2026-09",
+      "p10_pct": -7.7,
+      "p50_pct": 8.1,
+      "p90_pct": 16.9
+    },
+    "producer_DE:C2611": {
+      "from": "2026-10",
+      "p10_pct": -8.4,
+      "p50_pct": 4.3,
+      "p90_pct": 11.9
+    },
+    "uv_EU:pcb": {
+      "from": "2026-08",
+      "p10_pct": -6.4,
+      "p50_pct": 8.4,
+      "p90_pct": 17.8
+    },
+    "producer_DE:C2733": {
+      "from": "2026-10",
+      "p10_pct": -0.5,
+      "p50_pct": 2.2,
+      "p90_pct": 6.7
+    },
+    "producer_DE:C2444": {
+      "from": "2026-10",
+      "p10_pct": -5.7,
+      "p50_pct": 5.8,
+      "p90_pct": 16.8
+    },
+    "producer_DE:C2016": {
+      "from": "2026-10",
+      "p10_pct": -5.8,
+      "p50_pct": 1.3,
+      "p90_pct": 11.5
+    }
+  }
+}
