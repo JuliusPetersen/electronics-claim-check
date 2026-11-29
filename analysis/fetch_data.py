@@ -106,6 +106,9 @@ def comext():
         for rep in EU27:  # every EU reporter, imports from the whole world
             q = urllib.parse.urlencode(params + [("reporter", rep), ("partner", "WORLD"), ("product", code)])
             jobs.append((f"{COMEXT}?{q}", f"cx2_{code}_{rep}_WORLD.json", False))
+        # EU as a whole, imports from outside the EU (no double counting of intra-EU re-shipments)
+        q = urllib.parse.urlencode(params + [("reporter", "EU27_2020"), ("partner", "EXT_EU27_2020"), ("product", code)])
+        jobs.append((f"{COMEXT}?{q}", f"cx2_{code}_EU27_EXT.json", False))
         q = urllib.parse.urlencode(params + [("reporter", "DE"), ("product", code)])  # Germany by partner
         jobs.append((f"{COMEXT}?{q}", f"cx2_{code}_DE_partners.json", True))
 

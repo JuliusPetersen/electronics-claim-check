@@ -27,20 +27,20 @@ OPTIONS = {
     "resin": ["producer_DE:C2016", "import_DE_PRC_IMP:CPA_C2016", "uv_EU:resin"],
 }
 LABELS = {
-    "uv_EU:memory": "Memory chips, EU import value per piece (Comext, 8 CN codes)",
-    "uv_DE:memory": "Memory chips, German import value per piece (Comext)",
+    "uv_EU:memory": "Memory chips, EU imports from outside the EU, value per piece or kg (Comext, 8 CN codes)",
+    "uv_DE:memory": "Memory chips, German imports from outside the EU, value per piece or kg (Comext)",
     "producer_DE:C2611": "Electronic components, German producer prices (Eurostat, NACE 26.11)",
     "import_DE_PRC_IMP:CPA_C2611": "Electronic components, German import prices (Eurostat, CPA 26.11)",
-    "uv_EU:pcb": "Bare printed circuit boards, EU import value per kg (Comext 8534)",
-    "uv_DE:pcb": "Bare printed circuit boards, German import value per kg (Comext 8534)",
+    "uv_EU:pcb": "Bare printed circuit boards, EU imports from outside the EU, value per kg (Comext 8534)",
+    "uv_DE:pcb": "Bare printed circuit boards, German imports from outside the EU, value per kg (Comext 8534)",
     "producer_DE:C2733": "Wiring devices incl. connectors, German producer prices (NACE 27.33)",
     "import_DE_PRC_IMP:CPA_C2733": "Wiring devices incl. connectors, German import prices (CPA 27.33)",
     "producer_DE:C2444": "Copper, German producer prices (NACE 24.44)",
     "import_DE_PRC_IMP:CPA_C2444": "Copper, German import prices (CPA 24.44)",
-    "uv_EU:copper": "Refined copper cathodes, EU import value per kg (Comext 7403 11)",
+    "uv_EU:copper": "Refined copper cathodes, EU imports from outside the EU, value per kg (Comext 7403 11)",
     "producer_DE:C2016": "Plastics in primary forms, German producer prices (NACE 20.16)",
     "import_DE_PRC_IMP:CPA_C2016": "Plastics in primary forms, German import prices (CPA 20.16)",
-    "uv_EU:resin": "Polyamides PA6/PA66, EU import value per kg (Comext 3908 10)",
+    "uv_EU:resin": "Polyamides PA6/PA66, EU imports from outside the EU, value per kg (Comext 3908 10)",
     "producer_DE:C2612": "Loaded electronic boards, German producer prices (NACE 26.12)",
 }
 
@@ -56,6 +56,7 @@ def main():
         series[c] = {"label": LABELS[c], "start": s.index[0].strftime("%Y-%m"),
                      "values": {m.strftime("%Y-%m"): round(float(v), 2) for m, v in s.items()}}
     findings = json.loads((ROOT / "data" / "processed" / "findings.json").read_text())
+    findings.pop("forecast_next12_not_trusted", None)  # the model lost to no change, so the page does not show it
     for k in list(findings):
         if k.startswith("rolling_gap"):
             findings[k].pop("series", None)

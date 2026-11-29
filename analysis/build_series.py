@@ -9,7 +9,8 @@ Method
   in both months. Product changes beyond +-60% in one month are dropped as
   recording noise (logged in the quality report).
 - Months where a category's traded value is unusually low are kept and flagged.
-- Two versions: Germany's imports, and the EU (all 27 reporters summed).
+- Two versions: Germany's and the EU's imports from outside the EU. Months after the
+  last one in which all 27 member states reported are cut off.
 - Official Eurostat indices (producer prices DE, import prices DE) are kept as
   they are, rebased to 2021 = 100.
 
@@ -55,12 +56,20 @@ def load_comext():
     return con, wide
 
 
+def last_complete_month(wide):
+    """Latest month in which all 27 member states have reported (a later month is partial)."""
+    n = wide[(wide.partner == "WORLD") & (wide.reporter != "EU27_2020")].groupby("month").reporter.nunique()
+    return n[n == n.max()].index.max()
+
+
 def unit_values(wide, scope):
+    # both scopes use imports from outside the EU: the EU aggregate would otherwise count
+    # goods twice when they are imported into one member state and shipped on to another
     if scope == "DE":
-        d = wide[(wide.reporter == "DE") & (wide.partner == "WORLD")].copy()
-    else:  # EU: sum all reporters' imports from the world
-        d = (wide[wide.partner == "WORLD"]
-             .groupby(["product", "category", "month"], as_index=False)[["value_eur", "pieces", "kg"]].sum(min_count=1))
+        d = wide[(wide.reporter == "DE") & (wide.partner == "EXT_EU27_2020")].copy()
+    else:
+        d = wide[(wide.reporter == "EU27_2020") & (wide.partner == "EXT_EU27_2020")].copy()
+    d = d[d.month <= last_complete_month(wide)]
     # choose the quantity base per product once: pieces if recorded for most months
     base = {}
     for p, g in d.groupby("product"):
@@ -118,7 +127,8 @@ def official():
 
 def main():
     con, wide = load_comext()
-    quality = {"rows_raw": int(len(wide)), "months": sorted(wide.month.unique())[-1]}
+    quality = {"rows_raw": int(len(wide)), "latest_month_downloaded": sorted(wide.month.unique())[-1],
+               "last_complete_month": last_complete_month(wide)}
     frames = []
     for scope in ("DE", "EU"):
         d, base = unit_values(wide, scope)

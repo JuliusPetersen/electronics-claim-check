@@ -76,7 +76,14 @@ def basis_risk(wide, mem_col, base, last, shares=(0.05, 0.10, 0.15, 0.20, 0.30, 
     broad = wide[BROAD]
     m_move = mem[last] / mem[base] - 1
     b_move = broad[last] / broad[base] - 1
+    imp = wide["import_DE_PRC_IMP:CPA_C2611"]
+    i_move = imp[last] / imp[base] - 1
     return {
+        "import_index_move_pct": round(i_move * 100, 1),
+        # if labour, overhead and margin (share o) stay flat instead of moving with the broad index
+        "gap_points_10pct_memory_other_flat": {f"{int(o*100)}%": round((0.10 * (m_move - b_move) - o * b_move) * 100, 1)
+                                               for o in (0.20, 0.35)},
+        "gap_points_10pct_memory_vs_import_index": round(0.10 * (m_move - i_move) * 100, 1),
         "base": base.strftime("%Y-%m"), "last": last.strftime("%Y-%m"),
         "memory_move_pct": round(m_move * 100, 1), "broad_move_pct": round(b_move * 100, 1),
         "gap_points_by_memory_share": {f"{int(sh*100)}%": round(sh * (m_move - b_move) * 100, 1) for sh in shares},
@@ -156,9 +163,10 @@ def forecast_backtest(wide, cols, start="2021-01-01"):
     r = pd.DataFrame(recs)
     summary = {}
     for name, g in list(r.groupby("series")) + [("all", r)]:
-        rec = {"n": int(len(g))}
+        rec = {"n": int(len(g)), "independent_years_approx": round(g.month.nunique() / H, 1)}
         for m in ("gbm", "momentum", "naive"):
-            rec[f"{m}_mae_pct"] = round(float((g.actual - g[f"{m}_p50"]).abs().mean()) * 100, 1)
+            # errors in percent of price: convert log changes back before taking the difference
+            rec[f"{m}_mae_pct"] = round(float((np.expm1(g.actual) - np.expm1(g[f"{m}_p50"])).abs().mean()) * 100, 1)
             inside = (g.actual >= g[f"{m}_p10"]) & (g.actual <= g[f"{m}_p90"])
             rec[f"{m}_coverage_80"] = round(float(inside.mean()), 3)
             rec[f"{m}_band_width_pct"] = round(float((g[f"{m}_p90"] - g[f"{m}_p10"]).mean()) * 100, 1)
@@ -181,6 +189,25 @@ def current_forecast(wide, cols):
         x = last[feat].fillna(0).astype(float)
         out[c] = {"from": last.index[0].strftime("%Y-%m"),
                   **{f"p{int(q*100)}_pct": round(float(np.expm1(models[q].predict(x)[0])) * 100, 1) for q in models}}
+    return out
+
+
+def filter_sensitivity(base="2025-06", last="2026-08"):
+    """Memory move (EU, extra-EU imports) under different one-month noise cut-offs."""
+    import build_series as b
+    _, wide = b.load_comext()
+    out = {}
+    for label, cut in [("60%", 1.6), ("100%", 2.0), ("200%", 3.0), ("none", 1e9)]:
+        b.MAX_STEP = np.log(cut)
+        d, _ = b.unit_values(wide, "EU")
+        s, _ = b.chain(d)
+        lv = s[s.category == "memory"].set_index("month").level
+        raw = np.exp(lv)
+        sm = raw.rolling(3).mean()
+        bt, lt = pd.Timestamp(base), pd.Timestamp(last)
+        out[label] = {"three_month_mean_pct": round(float(sm[lt] / sm[bt] - 1) * 100, 1),
+                      "month_to_month_pct": round(float(raw[lt] / raw[bt] - 1) * 100, 1)}
+    b.MAX_STEP = np.log(1.6)
     return out
 
 
@@ -210,7 +237,8 @@ def main():
     findings["collars"] = collar_backtest(sm, cols + ["uv_DE:memory", "producer_DE:C2612"])
     summary, rec = forecast_backtest(sm, cols)
     findings["forecast_backtest"] = summary
-    findings["forecast_next12"] = current_forecast(sm, cols)
+    findings["forecast_next12_not_trusted"] = current_forecast(sm, cols)
+    findings["memory_filter_sensitivity"] = filter_sensitivity()
     rec.to_csv(OUT / "forecast_backtest.csv", index=False)
     (OUT / "findings.json").write_text(json.dumps(findings, indent=2))
     print(json.dumps({k: v for k, v in findings.items() if not k.startswith("rolling")}, indent=1)[:6000])

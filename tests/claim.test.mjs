@@ -10,7 +10,8 @@ const up = (to) => ({ label: "up", values: { "2025-06": 100, "2026-08": to } });
 
 function toy(series) {
   const primary = { memory: "m", logic: "f", discretes: "f", passives: "f", pcb: "f", connectors: "f", copper: "c", resin: "f" };
-  return { series: { m: up(300), f: flat(), c: up(130), ...series }, primary, options: {} };
+  const findings = { collars: { m: { breach_share: { "+-15%": 0.4 }, p10: -18, p90: 38 } } };
+  return { series: { m: up(300), f: flat(), c: up(130), ...series }, primary, options: {}, findings };
 }
 const base = { price: 100, claimPct: 25, base: "2025-06", asOf: null, volume: 1000, otherChangePct: 0, shares: {}, choice: {}, cited: "memory" };
 
@@ -33,9 +34,16 @@ test("a cited line that did not move is called out", () => {
   assert.ok(r.verdict.notes.some((n) => n.includes("cannot explain")));
 });
 
-test("volatile lines get the index-line note", () => {
-  const r = evaluate({ ...base, shares: { memory: 10 } }, toy());
+test("volatile lines get the index-line note and a collar in the clause", () => {
+  const r = evaluate({ ...base, shares: { memory: 10, logic: 20 } }, toy());
   assert.ok(r.verdict.notes.some((n) => n.includes("own index line")));
+  assert.ok(r.clause.some((c) => c.startsWith("Memory chips: adjust only") && c.includes("+38.0%") && c.includes("−18.0%")));
+  assert.ok(!r.clause.some((c) => c.startsWith("Processors")));
+});
+
+test("real data: volatile lines are memory and copper only", async () => {
+  const { volatileLines } = await import("../public/claim.js");
+  assert.deepEqual([...volatileLines(data).keys()].sort(), ["copper", "memory"]);
 });
 
 test("other costs change applies to the remaining share", () => {
@@ -80,6 +88,7 @@ test("real data: page headline numbers match the findings", () => {
   const f = data.findings;
   const m = move(data.series["uv_EU:memory"], "2025-06", f.last_uv_month);
   assert.equal(Math.round(m.pct * 10) / 10, f.basis_risk_EU.memory_move_pct);
+  assert.equal(m.end, f.last_uv_month);
   const b = move(data.series["producer_DE:C2611"], "2025-06", f.last_uv_month);
   assert.equal(Math.round(b.pct * 10) / 10, f.basis_risk_EU.broad_move_pct);
 });

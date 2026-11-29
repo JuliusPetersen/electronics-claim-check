@@ -2,7 +2,7 @@ import { LINES, evaluate, parseNumber, fmt, sfmt, move, lastMonth } from "./clai
 
 const COLORS = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6", "--s7", "--s8"];
 const colorOf = (id) => `var(${COLORS[LINES.findIndex((l) => l.id === id)]})`;
-const EXAMPLE = { price: "40", claimPct: "35", volume: "120000", otherChangePct: "0", cited: "memory", base: "2025-06",
+const EXAMPLE = { price: "40", claimPct: "45", volume: "120000", otherChangePct: "0", cited: "memory", base: "2025-06",
   shares: { memory: 12, logic: 22, discretes: 5, passives: 6, pcb: 8, connectors: 5, copper: 3, resin: 4 } };
 const $ = (s) => document.querySelector(s);
 const NS = "http://www.w3.org/2000/svg";
@@ -58,7 +58,7 @@ function readInput() {
   }
   return { price: parseNumber(f.price.value), claimPct: parseNumber(f.claimPct.value), base: f.base.value,
            volume: parseNumber(f.volume.value), otherChangePct: f.otherChangePct.value.trim() === "" ? 0 : parseNumber(f.otherChangePct.value),
-           shares, choice, cited: f.cited.value, asOf: null };
+           shares, choice, cited: f.cited.value, asOf: data.findings.last_uv_month }; // one end month for every line
 }
 
 // ---------- result ----------
@@ -147,19 +147,22 @@ $("#copy")?.addEventListener("click", async () => {
 // ---------- findings ----------
 function findings() {
   const f = data.findings;
-  const br = f.basis_risk_EU, col = f.collars, fb = f.forecast_backtest;
-  $("#as-of").textContent = `Data to ${monthName(f.last_uv_month)} for imports and to ${monthName(lastMonth(data.series["producer_DE:C2611"]))} for producer prices. Downloaded ${data.generated}.`;
-  $("#f1-h").textContent = `Since June 2025 memory import values rose ${br.memory_move_pct.toFixed(0)}%. The broad index for electronic components rose ${br.broad_move_pct.toFixed(0)}%.`;
-  $("#f1-p").textContent = `So the index a contract names decides who pays. For a module where memory is 10% of the price, a clause on the broad index pays ${br.gap_points_by_memory_share["10%"]} points less than the memory line alone justifies; at 20% it is ${br.gap_points_by_memory_share["20%"]} points. Measured on German imports only, memory rose ${f.basis_risk_DE.memory_move_pct.toFixed(0)}%, so the gap doubles. The other way round, a supplier who applies the memory headline to the whole invoice asks for far more than the memory share carries.`;
-  const m = col["uv_EU:memory"], b = col["producer_DE:C2611"];
+  const br = f.basis_risk_EU, col = f.collars, fb = f.forecast_backtest, sens = f.memory_filter_sensitivity;
+  const r0 = (x) => Math.round(x);
+  const lo = Math.min(...Object.values(sens).map((v) => v.three_month_mean_pct));
+  const hi = Math.max(...Object.values(sens).map((v) => v.three_month_mean_pct));
+  $("#as-of").textContent = `Imports to ${monthName(f.last_uv_month)}, the last month all 27 EU countries had reported. Producer prices to ${monthName(lastMonth(data.series["producer_DE:C2611"]))}. Downloaded ${data.generated}.`;
+  $("#f1-h").textContent = `Since mid-2025 memory import values roughly tripled (+${r0(br.memory_move_pct)}%). The broad index for electronic components rose ${r0(br.broad_move_pct)}%.`;
+  $("#f1-p").textContent = `So the index a contract names decides who pays. Take a module where memory is 10% of the price. If everything else moves with the broad index, a clause on that index pays ${br.gap_points_by_memory_share["10%"]} points less than the module's costs justify. If labour, overhead and margin (35% of the price) stay flat, the gap is still ${br.gap_points_10pct_memory_other_flat["35%"]} points. The other way round, a supplier who applies the memory headline to the whole invoice asks for far more than the memory share carries. The memory figure compares the three-month averages to June 2025 and to August 2026, for EU imports from outside the EU. With looser noise filters it is ${r0(lo)} to ${r0(hi)}%, and for Germany alone ${r0(f.basis_risk_DE.memory_move_pct)}%.`;
+  const m = col["uv_EU:memory"];
   $("#f2-h").textContent = `Memory's latest 12-month move (${sfmt(m.last_12m)}%) is ${(m.last_12m / m.max_before_2025_07).toFixed(1)} times the largest one between 2018 and mid-2025.`;
-  $("#f2-p").textContent = `A collar of ±15% would never have triggered on the broad component index since 2018, but memory left that band in ${Math.round(m.breach_share["+-15%"] * 100)}% of all 12-month windows, copper in ${Math.round(col["producer_DE:C2444"].breach_share["+-15%"] * 100)}% and bare boards in ${Math.round(col["uv_EU:pcb"].breach_share["+-15%"] * 100)}%. One collar for the whole price either never moves or moves all the time. Collars belong per line.`;
+  $("#f2-p").textContent = `A collar of ±15% would never have triggered on the broad component index since 2018. Memory left that band in ${r0(m.breach_share["+-15%"] * 100)}% of all 12-month windows, copper in ${r0(col["producer_DE:C2444"].breach_share["+-15%"] * 100)}% and bare boards in ${r0(col["uv_EU:pcb"].breach_share["+-15%"] * 100)}%. The windows overlap, so this is about eight independent years of evidence. One collar for the whole price either never moves or moves all the time, so the clause sets one per volatile line.`;
   const a = fb.all;
   $("#f3-h").textContent = "No method I tested forecast the next 12 months better than assuming no change.";
-  $("#f3-p").textContent = `Across six series the model missed by ${a.gbm_mae_pct}% on average, no change by ${a.naive_mae_pct}%. Its bands were also too narrow: only ${Math.round(a.gbm_coverage_80 * 100)}% of actual moves fell inside an 80% band. A fixed 2027 price for memory is a bet in either direction; an index line that is reviewed every quarter is not.`;
+  $("#f3-p").textContent = `Across six series, no change missed the actual 12-month move by ${a.naive_mae_pct}% on average, the gradient boosting model by ${a.gbm_mae_pct}%. Its 80% bands held only ${r0(a.gbm_coverage_80 * 100)}% of the actual moves. With about ${Math.round(a.independent_years_approx)} independent years per series this is no proof that no change is better, only that there is no evidence the model is. A fixed 2027 price for memory is a bet in either direction. An index line reviewed every quarter is not.`;
   $("#t3 tbody").innerHTML = [["No change, bands from history", "naive"], ["Half of the last 12-month move", "momentum"], ["Gradient boosting, quantile loss", "gbm"]]
-    .map(([n, k]) => `<tr><td>${n}</td><td class="n">${a[k + "_mae_pct"]}%</td><td class="n">${Math.round(a[k + "_coverage_80"] * 100)}%</td></tr>`).join("")
-    + `<tr><td colspan="3"><small>Memory alone: no change missed by ${fb["uv_EU:memory"].naive_mae_pct}%, the model by ${fb["uv_EU:memory"].gbm_mae_pct}%.</small></td></tr>`;
+    .map(([n, k]) => `<tr><td>${n}</td><td class="n">${a[k + "_mae_pct"]}%</td><td class="n">${r0(a[k + "_coverage_80"] * 100)}%</td></tr>`).join("")
+    + `<tr><td colspan="3"><small>Memory alone: no change missed by ${fb["uv_EU:memory"].naive_mae_pct}%, the model by ${fb["uv_EU:memory"].gbm_mae_pct}%. Misses are in percent of the price index.</small></td></tr>`;
   drawChart1(); drawChart2();
 }
 

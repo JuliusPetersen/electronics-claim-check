@@ -11,9 +11,17 @@ export const LINES = [
   { id: "resin", name: "Plastics and resin (housing)" },
 ];
 
-// Lines whose 12-month moves left a +-15% band in at least a fifth of windows since 2018
-// (see findings.collars). For these a fixed price for 2027 is a bet; an index line is safer.
-export const VOLATILE = new Set(["memory", "pcb", "copper"]);
+// A line counts as volatile when its default series left a +-15% band in at least a fifth of
+// all 12-month windows since 2018 (findings.collars). For these a fixed 2027 price is a bet.
+export function volatileLines(data) {
+  const out = new Map();
+  const collars = (data.findings && data.findings.collars) || {};
+  for (const [line, sid] of Object.entries(data.primary || {})) {
+    const c = collars[sid];
+    if (c && c.breach_share["+-15%"] >= 0.2) out.set(line, c);
+  }
+  return out;
+}
 
 export function monthsOf(series) {
   return Object.keys(series.values).sort();
@@ -75,6 +83,7 @@ export function evaluate(input, data) {
   if (!Number.isFinite(other) || other < -50 || other > 100) errors.push("The change for other costs must be between -50% and +100%.");
   if (errors.length) return { errors };
 
+  const vol = volatileLines(data);
   const lines = [];
   const missing = [];
   for (const l of LINES) {
@@ -88,7 +97,7 @@ export function evaluate(input, data) {
       continue;
     }
     lines.push({ id: l.id, name: l.name, share, seriesId: sid, label: series.label, end: m.end,
-                 movePct: m.pct, points: (share / 100) * m.pct, volatile: VOLATILE.has(l.id) });
+                 movePct: m.pct, points: (share / 100) * m.pct, volatile: vol.has(l.id), collar: vol.get(l.id) || null });
   }
   if (missing.length) {
     return { errors: [`No price data for ${missing.join(", ")} at the base month ${input.base}. Pick a later base month.`] };
@@ -145,12 +154,16 @@ export function clause(r, input) {
   for (const l of r.lines) bySeries.set(l.label, (bySeries.get(l.label) || 0) + l.share);
   const parts = [...bySeries].map(([label, share]) => `${fmt(share)}% × ${label}`);
   if (r.otherShare > 0) parts.push(`${fmt(r.otherShare)}% fixed`);
-  return [
+  const out = [
     `Price(t) = Base price × (1 + Σ share × (Index(t) / Index(${input.base}) − 1))`,
     `Shares: ${parts.join("; ")}.`,
-    "Review every quarter on the latest published month. Each line is recalculated on its own index, so a move in one line cannot be applied to the whole price.",
-    "Both directions apply: when an index falls, the price falls by the same rule.",
+    "Review every quarter. Use the latest index month published 30 days before the review date. Each line is recalculated on its own index, so a move in one line cannot be applied to the whole price.",
   ];
+  for (const l of r.lines.filter((x) => x.collar)) {
+    out.push(`${l.name}: adjust only when its index moved more than 5% since the last review. Per 12 months, cap the line at ${sfmt(l.collar.p90)}% and floor it at ${sfmt(l.collar.p10)}%, the 90th and 10th percentile of its 12-month moves since 2018. Reopen the line if the cap is hit.`);
+  }
+  out.push("Both directions apply. When an index falls, the price falls by the same rule.");
+  return out;
 }
 
 function list(a) {

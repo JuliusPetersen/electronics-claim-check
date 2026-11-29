@@ -15,7 +15,7 @@
 <header class="top">
   <div class="wrap">
     <h1>How much of an electronics price increase do public prices support?</h1>
-    <p class="lede">A supplier asks for more money on a module and points to memory chips. Split the price by what the module is made of. Each line then moves with its own public price series, and the rest of the claim needs evidence.</p>
+    <p class="lede">A supplier asks for more money on a module and points to memory chips. Since mid-2025 memory import values roughly tripled, while the official index for electronic components rose 12%. Split the price by what the module is made of. Each line then moves with its own public price series, and the rest of the claim needs evidence.</p>
   </div>
 </header>
 
@@ -46,6 +46,7 @@
       <div id="shares" class="shares"></div>
       <p class="sum" id="share-sum" aria-live="polite"></p>
       <label class="full">Labour, overhead and margin change since then (%)<input name="otherChangePct" inputmode="decimal" autocomplete="off"></label>
+      <p class="hint">0% is the buyer's opening position. If the supplier shows wage increases, enter them here.</p>
       <details class="series-pick">
         <summary>Choose the price series per line</summary>
         <div id="series-choice"></div>
@@ -86,7 +87,7 @@
     <figure>
       <svg id="chart1" role="img" aria-labelledby="f1-h"></svg>
       <ul class="legend" id="chart1-legend"></ul>
-      <figcaption>Index, June 2025 = 100, log scale. Memory: value per piece of EU imports of eight memory CN codes, chained and averaged over three months. Others: Eurostat producer prices, Germany. <button type="button" class="linkish" data-table="t1">Show as table</button></figcaption>
+      <figcaption>Index, June 2025 = 100, log scale. Memory: EU imports from outside the EU, eight memory CN codes, value per piece (six codes) or per kg (two), chained and averaged over three months. Others: Eurostat producer prices, Germany. <button type="button" class="linkish" data-table="t1">Show as table</button></figcaption>
       <div class="tablebox" id="t1" hidden></div>
     </figure>
   </article>
@@ -106,7 +107,7 @@
     <h3 id="f3-h"></h3>
     <p id="f3-p"></p>
     <table class="bt" id="t3">
-      <caption>Back-test, forecasts made each month from January 2021, 12 months ahead, only data known at the time</caption>
+      <caption>Back-test, forecasts made each month from January 2021, 12 months ahead, trained only on months before the forecast</caption>
       <thead><tr><th scope="col">Method</th><th scope="col">Average miss</th><th scope="col">Actual move inside its 80% band</th></tr></thead>
       <tbody></tbody>
     </table>
@@ -119,17 +120,18 @@
     <div>
       <h3>How the numbers are made</h3>
       <ul>
-        <li>Memory and bare boards: Eurostat Comext, monthly imports of all 27 EU countries by CN8 code, value divided by pieces (memory) or kilograms (boards). Each month's change is the value-weighted change of the codes traded in both months; single-month jumps above 60% are dropped as recording noise. The page uses a three-month average.</li>
+        <li>Memory and bare boards: Eurostat Comext, monthly EU imports from outside the EU by CN8 code, value divided by pieces or kilograms. Each month's change is the value-weighted change of the codes traded in both months. Single-month jumps above 60% are dropped as recording noise, which keeps the memory estimate at the low end of its range. The page uses a three-month average and stops at the last month all 27 countries had reported.</li>
         <li>Other lines: Eurostat producer and import price indices for Germany (2021 = 100). Per-kg values of chips, diodes and capacitors mix very different parts, so those lines use the official index.</li>
-        <li>The forecast test: gradient boosting with quantile loss on lagged moves of each series and of memory, against no change and against half of the last 12-month move, with bands from each series' own history.</li>
+        <li>The forecast test: gradient boosting with quantile loss on lagged moves of each series and of memory, against no change and against half of the last 12-month move, with bands from each series' own history. Each forecast only uses data up to its month, but final revised data, not the data as first published.</li>
       </ul>
     </div>
     <div>
       <h3>Not validated yet</h3>
       <ul>
-        <li>A unit value is not a price. Memory value per piece also rises when buyers move to larger chips. Per kilogram, EU imports of large DRAM rose 110% where per piece they rose 239% (April to June 2025 against June to August 2026). The direction holds, the size is uncertain.</li>
+        <li>A unit value is not a price. It also moves when the mix of chips changes. For large DRAM, imports from outside the EU rose 276% per piece and 564% per kilogram (April to June 2025 against June to August 2026). The direction holds, the size depends on the unit.</li>
+        <li>A contract should not name a customs unit value. It is published about six weeks late and revised. It is the fact base for the negotiation, and the clause then names a published price index.</li>
         <li>No buyer or supplier has used this on a real claim yet. The example shares are made up to show the mechanics.</li>
-        <li>German producer prices for loaded boards rose 57% since June 2025, against 10% for the EU. I have not found the cause.</li>
+        <li>German producer prices for loaded boards (NACE 26.12) rose 57% from June 2025 to August 2026, the EU index only 10% (Eurostat sts_inppd_m). I have not found the cause.</li>
       </ul>
     </div>
     <div>
