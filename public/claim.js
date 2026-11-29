@@ -151,7 +151,12 @@ export function verdict(r, cited) {
 export function clause(r, input) {
   // lines that use the same series are one clause line
   const bySeries = new Map();
-  for (const l of r.lines) bySeries.set(l.label, (bySeries.get(l.label) || 0) + l.share);
+  // A customs unit value comes late, is revised and moves with the chip mix, so it is the fact base
+  // for the negotiation, not a contract index. Those lines name a published price index instead.
+  const contractIndex = (l) => l.seriesId.startsWith("uv_")
+    ? `a published ${l.name.toLowerCase()} contract-price index agreed by both sides (cross-check: ${l.label})`
+    : l.label;
+  for (const l of r.lines) bySeries.set(contractIndex(l), (bySeries.get(contractIndex(l)) || 0) + l.share);
   const parts = [...bySeries].map(([label, share]) => `${fmt(share)}% × ${label}`);
   if (r.otherShare > 0) parts.push(`${fmt(r.otherShare)}% fixed`);
   const out = [
@@ -160,7 +165,7 @@ export function clause(r, input) {
     "Review every quarter. Use the latest index month published 30 days before the review date. Each line is recalculated on its own index, so a move in one line cannot be applied to the whole price.",
   ];
   for (const l of r.lines.filter((x) => x.collar)) {
-    out.push(`${l.name}: adjust only when its index moved more than 5% since the last review. Per 12 months, cap the line at ${sfmt(l.collar.p90)}% and floor it at ${sfmt(l.collar.p10)}%, the 90th and 10th percentile of its 12-month moves since 2018. Reopen the line if the cap is hit.`);
+    out.push(`${l.name}: adjust only when its index moved more than 5% since the last review. Per 12 months, cap the line at ${sfmt(l.collar.p90)}% and floor it at ${sfmt(l.collar.p10)}%, the 90th and 10th percentile of its 12-month moves since 2018 in the series above. Reopen the line if the cap is hit.`);
   }
   out.push("Both directions apply. When an index falls, the price falls by the same rule.");
   return out;

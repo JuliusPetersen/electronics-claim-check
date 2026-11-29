@@ -155,7 +155,7 @@ function findings() {
   $("#f1-h").textContent = `Since mid-2025 memory import values roughly tripled (+${r0(br.memory_move_pct)}%). The broad index for electronic components rose ${r0(br.broad_move_pct)}%.`;
   $("#f1-p").textContent = `So the index a contract names decides who pays. Take a module where memory is 10% of the price. If everything else moves with the broad index, a clause on that index pays ${br.gap_points_by_memory_share["10%"]} points less than the module's costs justify. If labour, overhead and margin (35% of the price) stay flat, the gap is still ${br.gap_points_10pct_memory_other_flat["35%"]} points. The other way round, a supplier who applies the memory headline to the whole invoice asks for far more than the memory share carries. The memory figure compares the three-month averages to June 2025 and to August 2026, for EU imports from outside the EU. With looser noise filters it is ${r0(lo)} to ${r0(hi)}%, and for Germany alone ${r0(f.basis_risk_DE.memory_move_pct)}%.`;
   const m = col["uv_EU:memory"];
-  $("#f2-h").textContent = `Memory's latest 12-month move (${sfmt(m.last_12m)}%) is ${(m.last_12m / m.max_before_2025_07).toFixed(1)} times the largest one between 2018 and mid-2025.`;
+  $("#f2-h").textContent = `Memory's 12-month move to ${monthName(m.last_end)} (${sfmt(m.last_12m)}%) is ${(m.last_12m / m.max_before_2025_07).toFixed(1)} times the largest one between 2018 and mid-2025.`;
   $("#f2-p").textContent = `A collar of ±15% would never have triggered on the broad component index since 2018. Memory left that band in ${r0(m.breach_share["+-15%"] * 100)}% of all 12-month windows, copper in ${r0(col["producer_DE:C2444"].breach_share["+-15%"] * 100)}% and bare boards in ${r0(col["uv_EU:pcb"].breach_share["+-15%"] * 100)}%. The windows overlap, so this is about eight independent years of evidence. One collar for the whole price either never moves or moves all the time, so the clause sets one per volatile line.`;
   const a = fb.all;
   $("#f3-h").textContent = "No method I tested forecast the next 12 months better than assuming no change.";
@@ -167,7 +167,7 @@ function findings() {
 }
 
 function drawChart1() {
-  const ids = [["uv_EU:memory", "Memory chips (EU imports, per piece)", "--s1"], ["producer_DE:C2612", "Loaded electronic boards (DE producer prices)", "--s3"], ["producer_DE:C2611", "Electronic components (DE producer prices)", "--s2"]];
+  const ids = [["uv_EU:memory", "Memory chips (EU imports from outside the EU)", "--s1"], ["producer_DE:C2612", "Loaded electronic boards (DE producer prices)", "--s3"], ["producer_DE:C2611", "Electronic components (DE producer prices)", "--s2"]];
   const base = "2025-06";
   const series = ids.map(([id, name, c]) => {
     const s = data.series[id], b = s.values[base];

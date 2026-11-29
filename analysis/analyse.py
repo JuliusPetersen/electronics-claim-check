@@ -101,10 +101,12 @@ def rolling_gap(wide, mem_col, share=0.20):
             "series": [{"month": m.strftime("%Y-%m"), "gap": round(float(v), 2)} for m, v in g.items()]}
 
 
-def collar_backtest(wide, cols):
+def collar_backtest(wide, cols, last=None):
     res = {}
     for c in cols:
         s = wide[c].dropna()
+        if last is not None:  # same end month for every series, so the bars compare the same 12 months
+            s = s[s.index <= last]
         r = (s / s.shift(H) - 1).dropna()
         r = r[r.index >= "2018-01-01"]
         res[c] = {"windows": int(len(r)),
@@ -234,7 +236,9 @@ def main():
         findings[f"basis_risk_{scope}"] = basis_risk(sm, f"uv_{scope}:memory", pd.Timestamp("2025-06-01"), last_uv)
         findings[f"rolling_gap_{scope}"] = rolling_gap(sm, f"uv_{scope}:memory")
     cols = SERIES_FOR_TESTS
-    findings["collars"] = collar_backtest(sm, cols + ["uv_DE:memory", "producer_DE:C2612"])
+    findings["collars"] = collar_backtest(sm, cols + ["uv_DE:memory", "producer_DE:C2612"], last_uv)
+    eu = sm["producer_EU:C2612"]
+    findings["loaded_boards_EU_move_pct"] = round(float(eu[last_uv] / eu[pd.Timestamp("2025-06-01")] - 1) * 100, 1)
     summary, rec = forecast_backtest(sm, cols)
     findings["forecast_backtest"] = summary
     findings["forecast_next12_not_trusted"] = current_forecast(sm, cols)

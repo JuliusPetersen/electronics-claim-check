@@ -132,6 +132,10 @@ def sts():
         q = urllib.parse.urlencode({"geo": "DE", "nace_r2": nace, "unit": "I21", "sinceTimePeriod": START})
         js = json.loads(get(f"{STS}sts_inppd_m?{q}", f"ppi_{nace}.json"))
         out += [dict(r, series="producer_DE", code=nace) for r in flatten(js)]
+    # EU-wide producer prices for loaded boards, to compare with Germany
+    q = urllib.parse.urlencode({"geo": "EU27_2020", "nace_r2": "C2612", "unit": "I21", "sinceTimePeriod": START})
+    js = json.loads(get(f"{STS}sts_inppd_m?{q}", "ppi_EU_C2612.json"))
+    out += [dict(r, series="producer_EU", code="C2612") for r in flatten(js)]
     for cpa in CPA:
         q = urllib.parse.urlencode({"geo": "DE", "cpa2_1": cpa, "unit": "I21", "sinceTimePeriod": START})
         js = json.loads(get(f"{STS}sts_inpi_m?{q}", f"imp_{cpa}.json"))

@@ -92,3 +92,11 @@ test("real data: page headline numbers match the findings", () => {
   const b = move(data.series["producer_DE:C2611"], "2025-06", f.last_uv_month);
   assert.equal(Math.round(b.pct * 10) / 10, f.basis_risk_EU.broad_move_pct);
 });
+
+test("real data: no clause line names a customs unit value as the contract index", () => {
+  const input = { ...base, shares: { memory: 12, logic: 22, pcb: 8, copper: 3 } };
+  const r = evaluate(input, data);
+  const shares = r.clause[1];
+  assert.match(shares, /published memory chips contract-price index/);
+  assert.ok(!/% × (Memory chips|Bare printed circuit boards), EU imports/.test(shares));
+});
