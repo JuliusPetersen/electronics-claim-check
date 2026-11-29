@@ -163,7 +163,22 @@ function findings() {
   $("#t3 tbody").innerHTML = [["No change, bands from history", "naive"], ["Half of the last 12-month move", "momentum"], ["Gradient boosting, quantile loss", "gbm"]]
     .map(([n, k]) => `<tr><td>${n}</td><td class="n">${a[k + "_mae_pct"]}%</td><td class="n">${r0(a[k + "_coverage_80"] * 100)}%</td></tr>`).join("")
     + `<tr><td colspan="3"><small>Memory alone: no change missed by ${fb["uv_EU:memory"].naive_mae_pct}%, the model by ${fb["uv_EU:memory"].gbm_mae_pct}%. Misses are in percent of the price index.</small></td></tr>`;
+  rbCheck();
   drawChart1(); drawChart2();
+}
+
+function rbCheck() {
+  const mv = (id) => move(data.series[id], "2025-06", data.findings.last_uv_month).pct;
+  const br = (id) => Math.round(data.findings.collars[id].breach_share["+-15%"] * 100);
+  const rows = [
+    ["Memory is the clearest hotspot on price.", `Memory ${sfmt(mv("uv_EU:memory"))}%, the broad component index ${sfmt(mv("producer_DE:C2611"))}%.`, "Yes"],
+    ["Copper is a cost and volatility exposure rather than a shortage.", `Copper producer prices ${sfmt(mv("producer_DE:C2444"))}%, outside a ±15% band in ${br("producer_DE:C2444")}% of 12-month windows since 2018.`, "Yes"],
+    ["Engineering resins are relatively stable.", `Plastics in primary forms ${sfmt(mv("producer_DE:C2016"))}%, close to the broad index.`, "Yes"],
+    ["Only polyamides warrant closer watch.", `Polyamide PA6/PA66 imports from outside the EU ${sfmt(mv("uv_EU:resin"))}% per kg.`, "Not yet, they fell"],
+    ["PCB laminate tightens at the technology-specific high end.", `Bare boards on average ${sfmt(mv("uv_EU:pcb"))}% per kg. Customs codes do not separate the high end.`, "Open"],
+    ["Passives and connectors are repriced too.", `Connectors ${sfmt(mv("producer_DE:C2733"))}%. Passives sit inside the broad component index.`, "Open for passives, small for connectors"],
+  ];
+  $("#t4 tbody").innerHTML = rows.map(([a, b, c]) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join("");
 }
 
 function drawChart1() {
