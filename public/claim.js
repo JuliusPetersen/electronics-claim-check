@@ -133,13 +133,17 @@ export function verdict(r, cited) {
   }
   const vol = r.lines.filter((l) => l.volatile && l.share >= 5);
   if (vol.length) {
-    notes.push(`Put ${list(vol.map((l) => l.name.toLowerCase()))} on its own index line with a quarterly review rather than in a fixed 2027 price: no model I tested forecast these 12 months ahead better than no change.`);
+    const names = list(vol.map((l) => l.name.toLowerCase()));
+    notes.push(`Put ${vol.length > 1 ? names + " each" : names} on its own index line with a quarterly review rather than in a fixed 2027 price: no model I tested forecast these 12 months ahead better than no change.`);
   }
   return { kind, headline, notes };
 }
 
 export function clause(r, input) {
-  const parts = r.lines.map((l) => `${fmt(l.share)}% × ${l.label}`);
+  // lines that use the same series are one clause line
+  const bySeries = new Map();
+  for (const l of r.lines) bySeries.set(l.label, (bySeries.get(l.label) || 0) + l.share);
+  const parts = [...bySeries].map(([label, share]) => `${fmt(share)}% × ${label}`);
   if (r.otherShare > 0) parts.push(`${fmt(r.otherShare)}% fixed`);
   return [
     `Price(t) = Base price × (1 + Σ share × (Index(t) / Index(${input.base}) − 1))`,

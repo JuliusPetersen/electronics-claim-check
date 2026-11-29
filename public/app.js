@@ -2,7 +2,7 @@ import { LINES, evaluate, parseNumber, fmt, sfmt, move, lastMonth } from "./clai
 
 const COLORS = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6", "--s7", "--s8"];
 const colorOf = (id) => `var(${COLORS[LINES.findIndex((l) => l.id === id)]})`;
-const EXAMPLE = { price: "40", claimPct: "20", volume: "120000", otherChangePct: "0", cited: "memory", base: "2025-06",
+const EXAMPLE = { price: "40", claimPct: "35", volume: "120000", otherChangePct: "0", cited: "memory", base: "2025-06",
   shares: { memory: 12, logic: 22, discretes: 5, passives: 6, pcb: 8, connectors: 5, copper: 3, resin: 4 } };
 const $ = (s) => document.querySelector(s);
 const NS = "http://www.w3.org/2000/svg";
