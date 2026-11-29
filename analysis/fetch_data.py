@@ -149,11 +149,6 @@ def ecb_usd():
     return get(url, "ecb_usd.csv").decode()
 
 
-def worldbank_copper():
-    url = "https://thedocs.worldbank.org/en/doc/18675f1d1639c7a34d463f59263ba0a2-0050012025/related/CMO-Historical-Data-Monthly.xlsx"
-    return get(url, "worldbank_pinksheet.xlsx")
-
-
 if __name__ == "__main__":
     rows = comext()
     (RAW / "comext.json").write_text(json.dumps(rows))
@@ -162,7 +157,3 @@ if __name__ == "__main__":
     (RAW / "eurostat_price_indices.json").write_text(json.dumps(prices))
     print("index rows", len(prices))
     (RAW / "ecb_usd.csv").write_text(ecb_usd())
-    try:
-        (RAW / "worldbank_pinksheet.xlsx").write_bytes(worldbank_copper())
-    except RuntimeError as e:
-        print("copper download failed, fetch manually:", e)
